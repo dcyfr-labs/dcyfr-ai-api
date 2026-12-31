@@ -40,6 +40,14 @@ updates:
       - "dependabot"
     commit-message:
       prefix: "deps"
+    # TypeScript majors stay manual. typescript-eslint does not accept
+    # TypeScript 7 yet (its peer range ends below 6.1.0): the 7.1.2 bump on
+    # 2026-12-30 broke Lint on main with "typescript-eslint does not support
+    # TS 7.0". Lift this when the typescript-eslint release this repo installs
+    # lists 7.x in its typescript peer range.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     assignees:
